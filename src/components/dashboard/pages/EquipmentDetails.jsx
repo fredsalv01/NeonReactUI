@@ -19,7 +19,7 @@ import {
 } from '../../ui'
 import { FiArrowLeft, FiPlus } from 'react-icons/fi'
 import { ALMACEN_PRINCIPAL_ID } from '../../../lib/constants/almacenConstants'
-import { getStockEstado } from '../../../lib/constants/inventoryConstants'
+import { getStockEstado, formatPrecio } from '../../../lib/constants/inventoryConstants'
 
 export const EquipmentDetails = () => {
   const { equipoId } = useParams()
@@ -291,11 +291,11 @@ const DetailsTab = ({ equipo }) => {
           />
           <DetailField
             label="Precio de Compra"
-            value={`$${parseFloat(equipo.precio_compra || 0).toFixed(2)}`}
+            value={formatPrecio(equipo.precio_compra)}
           />
           <DetailField
             label="Precio de Venta"
-            value={`$${parseFloat(equipo.precio_venta || 0).toFixed(2)}`}
+            value={formatPrecio(equipo.precio_venta)}
             className="text-gs-accent"
           />
           <DetailField

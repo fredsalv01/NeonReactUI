@@ -462,8 +462,8 @@ const PaginationSection = ({
   onPageSizeChange,
 }) => (
   <div className="flex flex-col sm:flex-row gap-4 items-center justify-between pt-4 border-t border-gs-border">
-    <div className="flex items-center gap-3">
-      <label className="text-sm text-gs-soft">Registros por página:</label>
+    <div className="flex items-center gap-3 shrink-0">
+      <label className="text-sm text-gs-soft whitespace-nowrap">Registros por página:</label>
       <select
         value={pageSize}
         onChange={(e) => onPageSizeChange(parseInt(e.target.value))}

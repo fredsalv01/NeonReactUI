@@ -21,6 +21,9 @@ export const getStockEstado = (stock) => {
   return 'Disponible'
 }
 
+// Precio null = aún sin definir (equipos importados del catálogo web)
+export const formatPrecio = (v) => (v === null || v === undefined ? 'Por definir' : `$${parseFloat(v).toFixed(2)}`)
+
 export const PAGE_SIZES = [5, 10, 15, 20]
 
 export const INITIAL_FORM_DATA = {

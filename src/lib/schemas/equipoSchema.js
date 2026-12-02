@@ -1,11 +1,19 @@
 import { z } from 'zod'
 
+// Precio vacío o 0 = "por definir" (null en la BD). Se escribe al comprar/vender.
+export const precioOpcional = (v) => {
+  const n = parseFloat(v)
+  return n > 0 ? n : null
+}
+
+const precio = z.number().positive('Debe ser mayor a 0').finite('Número inválido').nullable()
+
 export const equipoSchema = z.object({
   nombre: z
     .string()
     .min(1, 'El nombre es requerido')
     .min(3, 'Mínimo 3 caracteres')
-    .max(100, 'Máximo 100 caracteres'),
+    .max(150, 'Máximo 150 caracteres'),
   tipo: z
     .string()
     .min(1, 'El tipo es requerido')
@@ -16,14 +24,8 @@ export const equipoSchema = z.object({
     .min(1, 'La serie es requerida')
     .min(3, 'Mínimo 3 caracteres')
     .max(100, 'Máximo 100 caracteres'),
-  precio_compra: z
-    .number()
-    .positive('Debe ser mayor a 0')
-    .finite('Número inválido'),
-  precio_venta: z
-    .number()
-    .positive('Debe ser mayor a 0')
-    .finite('Número inválido'),
+  precio_compra: precio,
+  precio_venta: precio,
   stock: z
     .number()
     .int('Debe ser un número entero')

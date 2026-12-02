@@ -20,7 +20,7 @@ import {
 import { AddEquipoModal } from '../modals/AddEquipoModal'
 import { ProductDetailsDrawer } from '../drawers/ProductDetailsDrawer'
 import { EditEquipoDrawer } from '../drawers/EditEquipoDrawer'
-import { STOCK_ESTADO_OPTIONS, STOCK_THRESHOLDS, PAGE_SIZES, getStockEstado } from '../../../lib/constants/inventoryConstants'
+import { STOCK_ESTADO_OPTIONS, STOCK_THRESHOLDS, PAGE_SIZES, getStockEstado, formatPrecio } from '../../../lib/constants/inventoryConstants'
 import { CAN_WRITE, can } from '../../../lib/constants/permissions'
 import { humanizeError } from '../../../lib/utils/errors'
 import { useAuth } from '../../../hooks/useAuth'
@@ -537,8 +537,8 @@ const PaginationSection = ({
   onPageSizeChange,
 }) => (
   <div className="flex flex-col sm:flex-row gap-4 items-center justify-between pt-4 border-t border-gs-border">
-    <div className="flex items-center gap-3">
-      <label className="text-sm text-gs-soft">Registros por página:</label>
+    <div className="flex items-center gap-3 shrink-0">
+      <label className="text-sm text-gs-soft whitespace-nowrap">Registros por página:</label>
       <select
         value={pageSize}
         onChange={(e) => onPageSizeChange(parseInt(e.target.value))}
@@ -704,10 +704,10 @@ const QRDrawerContent = ({ equipo }) => {
           value={`${equipo.stock_total} unidades`}
           valueClassName={stockColorClass(equipo.stock_total)}
         />
-        <InfoRow label="Precio de Compra" value={`$${parseFloat(equipo.precio_compra).toFixed(2)}`} />
+        <InfoRow label="Precio de Compra" value={formatPrecio(equipo.precio_compra)} />
         <InfoRow
           label="Precio de Venta"
-          value={`$${parseFloat(equipo.precio_venta).toFixed(2)}`}
+          value={formatPrecio(equipo.precio_venta)}
           valueClassName="text-gs-accent"
         />
       </div>
@@ -824,6 +824,6 @@ const getTableColumns = () => [
     key: 'precio_venta',
     label: 'Precio Venta',
     sortable: true,
-    render: (value) => `$${parseFloat(value).toFixed(2)}`
+    render: (value) => formatPrecio(value)
   },
 ]

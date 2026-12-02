@@ -3,6 +3,21 @@
  * Control de paginación reutilizable.
  */
 
+// 1 … 4 5 [6] 7 8 … 140 — primera, última y 2 vecinas de la actual.
+// Si el salto es de una sola página se muestra el número en vez de "…".
+const paginas = (page, total) => {
+  const nums = [...new Set([1, page - 2, page - 1, page, page + 1, page + 2, total])]
+    .filter((n) => n >= 1 && n <= total)
+    .sort((a, b) => a - b)
+  const out = []
+  nums.forEach((n, i) => {
+    const gap = i ? n - nums[i - 1] : 1
+    if (gap === 2) { out.push(n - 1) } else if (gap > 2) { out.push(`…${n}`) }
+    out.push(n)
+  })
+  return out
+}
+
 /**
  * @param {{
  *   page: number,
@@ -36,16 +51,21 @@ const Pagination = ({ page, totalPages, total, onPageChange }) => {
         </button>
 
         {/* Numbered buttons — desktop only */}
-        <div className="hidden sm:flex gap-1">
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-            <button
-              key={n}
-              className={`pgbtn ${page === n ? 'pgbtn-active' : ''}`}
-              onClick={() => onPageChange(n)}
-            >
-              {n}
-            </button>
-          ))}
+        <div className="hidden sm:flex gap-1 items-center">
+          {paginas(page, totalPages).map((n) =>
+            typeof n === 'string' ? (
+              <span key={n} className="px-1 text-xs text-gs-muted select-none">…</span>
+            ) : (
+              <button
+                key={n}
+                className={`pgbtn ${page === n ? 'pgbtn-active' : ''}`}
+                aria-current={page === n ? 'page' : undefined}
+                onClick={() => onPageChange(n)}
+              >
+                {n}
+              </button>
+            ),
+          )}
         </div>
 
         {/* Current page pill — mobile only */}

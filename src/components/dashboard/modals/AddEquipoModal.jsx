@@ -4,6 +4,7 @@ import { useInventoryStore } from '../../../stores/inventoryStore'
 import { useToast } from '../../ui'
 import { useRef } from 'react'
 import { humanizeError } from '../../../lib/utils/errors'
+import { precioOpcional } from '../../../lib/schemas/equipoSchema'
 
 export const AddEquipoModal = ({ open, onClose }) => {
   const { toast } = useToast()
@@ -39,8 +40,8 @@ export const AddEquipoModal = ({ open, onClose }) => {
         nombre: formData.nombre,
         tipo: formData.tipo,
         serie: formData.serie,
-        precio_compra: parseFloat(formData.precio_compra),
-        precio_venta: parseFloat(formData.precio_venta),
+        precio_compra: precioOpcional(formData.precio_compra),
+        precio_venta: precioOpcional(formData.precio_venta),
         stock: parseInt(formData.stock),
         imagen_url: imagenUrl,
       })

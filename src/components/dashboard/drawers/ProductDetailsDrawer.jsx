@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useToast, Drawer, Switch, Badge } from '../../ui'
 import { equipoService } from '../../../lib/services/equipoService'
 import { humanizeError } from '../../../lib/utils/errors'
-import { getStockEstado } from '../../../lib/constants/inventoryConstants'
+import { getStockEstado, formatPrecio } from '../../../lib/constants/inventoryConstants'
 
 const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=400&h=400&fit=crop'
 
@@ -118,18 +118,18 @@ export const ProductDetailsDrawer = ({ open, equipo, onClose }) => {
           <h3 className="text-sm font-bold text-gs-text uppercase">Precios</h3>
           <DetailRow
             label="Precio de Compra"
-            value={`$${parseFloat(equipo.precio_compra).toFixed(2)}`}
+            value={formatPrecio(equipo.precio_compra)}
             mono
           />
           <DetailRow
             label="Precio de Venta"
-            value={`$${parseFloat(equipo.precio_venta).toFixed(2)}`}
+            value={formatPrecio(equipo.precio_venta)}
             valueClassName="text-gs-accent"
             mono
           />
           <DetailRow
             label="Margen de Ganancia"
-            value={`${((equipo.precio_venta - equipo.precio_compra) / equipo.precio_compra * 100).toFixed(1)}%`}
+            value={equipo.precio_compra && equipo.precio_venta ? `${((equipo.precio_venta - equipo.precio_compra) / equipo.precio_compra * 100).toFixed(1)}%` : '—'}
             valueClassName="text-green-400"
             mono
           />

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
-import { validateEquipo } from '../lib/schemas/equipoSchema'
+import { validateEquipo, precioOpcional } from '../lib/schemas/equipoSchema'
 import { generateFileNameShort } from '../lib/utils/fileUtils'
 import { INITIAL_FORM_DATA, STORAGE_BUCKET, STORAGE_CACHE_TIME, UPLOAD_PROGRESS_DELAY } from '../lib/constants/inventoryConstants'
 
@@ -43,8 +43,8 @@ export const useEquipoForm = () => {
       nombre: formData.nombre,
       tipo: formData.tipo,
       serie: formData.serie,
-      precio_compra: parseFloat(formData.precio_compra),
-      precio_venta: parseFloat(formData.precio_venta),
+      precio_compra: precioOpcional(formData.precio_compra),
+      precio_venta: precioOpcional(formData.precio_venta),
       stock: parseInt(formData.stock),
       imagen: formData.imagen,
     }

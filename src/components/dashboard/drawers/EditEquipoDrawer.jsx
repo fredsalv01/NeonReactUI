@@ -5,6 +5,7 @@ import { useInventoryStore } from '../../../stores/inventoryStore'
 import { useToast } from '../../ui'
 import { equipoService } from '../../../lib/services/equipoService'
 import { humanizeError } from '../../../lib/utils/errors'
+import { precioOpcional } from '../../../lib/schemas/equipoSchema'
 
 export const EditEquipoDrawer = ({ open, equipo, onClose, onSuccess }) => {
   const { toast } = useToast()
@@ -91,8 +92,8 @@ export const EditEquipoDrawer = ({ open, equipo, onClose, onSuccess }) => {
         nombre: formData.nombre,
         tipo: formData.tipo,
         serie: formData.serie,
-        precio_compra: parseFloat(formData.precio_compra),
-        precio_venta: parseFloat(formData.precio_venta),
+        precio_compra: precioOpcional(formData.precio_compra),
+        precio_venta: precioOpcional(formData.precio_venta),
         imagen_url: imagenUrl,
       }
 
